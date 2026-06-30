@@ -1,0 +1,15 @@
+[Unit]
+Description=HK IPO Strategy Backend
+After=network.target
+
+[Service]
+Type=simple
+User=admin
+WorkingDirectory=/home/admin/HK_NewsStock/backend
+ExecStart=/home/admin/.pyenv/shims/python3 /home/admin/HK_NewsStock/backend/run.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=HK NewsStock Daily Data Sync Timer (19:00 CST)
+Requires=hkipo-sync.service
+
+[Timer]
+# 每天北京时间 19:00
+OnCalendar=*-*-* 19:00:00
+Persistent=true
+Unit=hkipo-sync.service
+
+[Install]
+WantedBy=timers.target

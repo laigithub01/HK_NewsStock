@@ -1,0 +1,15 @@
+[Unit]
+Description=HK NewsStock Daily Data Sync
+After=network.target hkipo-backend.service
+Requires=hkipo-backend.service
+
+[Service]
+Type=oneshot
+User=admin
+WorkingDirectory=/home/admin/HK_NewsStock/backend
+ExecStart=/home/admin/.pyenv/shims/python3 /home/admin/HK_NewsStock/backend/sync_data.py
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
